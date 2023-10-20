@@ -1,0 +1,21 @@
+The question asks to implement AES-CBC decryption using AES-ECB components. this is my take on the solution:
+
+1. Convert key, nonce and cipher_data from hex to bytes: The key, nonce and cipher_data are given as hexadecimal strings. I needed to convert them to bytes because the cryptography library works with bytes.
+
+2. Create a new AES object in ECB mode for each block: By creating a new AES object with the given key in ECB mode this object will be used to decrypt each block of cipher data.
+
+3. Decrypt each block using ECB mode: By decrypting each block using the AES objet. This has given me an intermediate result.
+
+4. XOR the intermedate result with the previous block: My next step is to XOR this intermediate result with the previous block of cipher data (or the nonce for the first block). This will give me a block of plaintext.
+
+5. Concatenate all blocks of plaintext:  Repeat steps 3 and 4 for all blocks of cipher data, concatenating all blocks of plaintext together.
+
+6. Unpad the plaintext: Finally,  unpad the plaintext using PKCS7 pading and return it as a UTF-8 string.
+
+This way, even with AES-ECB components, we will still  achieve the security benefits of AES-CBC for C3P0.
+
+
+[2] Shawn WangShawn Wang is a developer of PostgreSQL Database Core. He has been working in HighGo Software for about eight years.He did some work for Full Database encryption, 
+“The difference in five modes in the AES encryption algorithm,” Highgo Software Inc., 
+https://www.highgo.ca/2019/08/08/the-difference-in-five-modes-in-the-aes-encryption-algorithm/ (accessed Oct. 19, 2023). 
+
