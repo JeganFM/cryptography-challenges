@@ -1,0 +1,26 @@
+The logic behide this question is to write a Python script that attempts to find two different messages that produce 
+the same hash value when passed through the ds_hash function to conduct a collision.
+My goal was to implements a brute force attack to find a collision in the ds_hash function.
+1.Generate a random message of 256 characters using all lower-case and upper-case letters of 
+the English alphabet and all numbers from 0 to 9.
+
+2. compute the hash of my message using the ds_hash function.
+
+3.Check if the hash value already exists in the hashes dictionary. If it does, and the new message is different from the stored one, then a collision has been found. The script will then
+ print both messages and their common hash value, then break out of the loop.
+
+4.If no collision was found, it stores the computed hash value and its corresponding message in the hashes dictionary, then continues with the next iteration of the loop.
+This process continues indefinitely until a collision is found. 
+
+
+[1] V. Fulber-Garcia, “Hash collision: Weak and strong resistance,” Baeldung on Computer Science, 
+https://www.baeldung.com/cs/hash-collision-weak-vs-strong-resistance (accessed Oct. 19, 2023). 
+
+
+
+
+
+
+
+
+
