@@ -1,0 +1,26 @@
+The task in this question requiers us to perfrom keystream-stealing
+Encrypt two different messages with the same key and IV: In a stream cipher, a key and an initialization vector (IV) 
+are used to generate a pseudorandom sequence of bits, known as the keystream. Each bit in the keystream is XORed with 
+the corresponding bit in the plaintext message to produce the ciphertext. If you use the same key and IV to encrypt 
+two different messages, you’ll generate the same keystream for both.
+
+Intercept one of the messages and XOR it with known plaintext: If you know the plaintext of one of the messages, 
+you can XOR it with the corresponding ciphertext. This will cancel out the plaintext, leaving you with just the keystream.
+
+XOR the keystream with the other message: Once you have the keystream, you can XOR it with the ciphertext of the other message.
+This removes the keystream, leaving only the plain text of this message. 
+ 
+ This attack works because XORing a value with that value yields 0, and XORing any value with 0 yields the original value.
+So when you XOR the ciphertext with its corresponding plaintext, you’re left with just the keystream. And when you XOR that 
+keystream with another ciphertext encrypted with the same keystream, you’re left with just that message’s plaintext.
+
+However, this attack relies on several conditions: knowing the plaintext of one message, being able to intercept ciphertexts, 
+and most importantly, that the same key and IV are used more than once. 
+
+
+[2] Shawn WangShawn Wang is a developer of PostgreSQL Database Core. He has been working in HighGo Software for about eight years.
+He did some work for Full Database encryption, “The difference in five modes in the AES encryption algorithm,” Highgo Software Inc.
+, https://www.highgo.ca/2019/08/08/the-difference-in-five-modes-in-the-aes-encryption-algorithm/ (accessed Oct. 19, 2023). 
+
+[1] M. Sharma , “Counter (CTR) Mode in Cryptography,” Counter (CTR) mode in cryptography,
+ https://www.includehelp.com/cryptography/counter-ctr-mode-in-cryptography.aspx (accessed Oct. 19, 2023). 
