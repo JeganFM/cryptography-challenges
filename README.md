@@ -1,5 +1,8 @@
 # Cryptography Problem Set
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3-blue.svg)
+
 Three applied cryptography challenges, each broken down with a write-up of
 the approach (`descriptionN.txt`) and a working Python solution
 (`solutionN.py`).
